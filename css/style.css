@@ -1,0 +1,491 @@
+/* 全局重置 + 官网基础样式（精准匹配官网字体、配色、间距） */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", 宋体, Arial, sans-serif;
+}
+body {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.7;
+    background-color: #f8f8f8;
+}
+a {
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+}
+a:hover {
+    color: #0066cc;
+}
+ul, li {
+    list-style: none;
+}
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.container {
+    width: 1200px;
+    margin: 0 auto;
+}
+/* 板块标题通用样式（匹配官网红色+英文小标） */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #c00;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+.section-title h3 {
+    font-size: 20px;
+    color: #333;
+    font-weight: 700;
+}
+.section-title h3 span {
+    font-size: 14px;
+    color: #c00;
+    margin-left: 10px;
+    font-weight: 400;
+}
+.section-title .more {
+    font-size: 12px;
+    color: #666;
+}
+.section-title .more i {
+    margin-left: 5px;
+}
+.small-title {
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 15px;
+}
+.small-title h3 {
+    font-size: 16px;
+}
+
+/* 1. 顶部快捷导航（官网最顶部灰色栏，高度36px） */
+.top-nav {
+    height: 36px;
+    line-height: 36px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #e5e5e5;
+}
+.top-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.top-nav-left {
+    display: flex;
+    gap: 20px;
+}
+.top-nav-left li a {
+    font-size: 12px;
+    color: #666;
+}
+.top-nav-right a {
+    font-size: 12px;
+    color: #666;
+}
+.top-nav-right a i {
+    margin-right: 5px;
+}
+
+/* 2. 校徽LOGO + 校名区（白色底，高度100px） */
+.logo-bar {
+    height: 100px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #e5e5e5;
+}
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.school-logo {
+    width: 70px;
+    height: 70px;
+}
+.school-name h1 {
+    font-size: 28px;
+    color: #000;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.school-name p {
+    font-size: 14px;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+/* 3. 主导航栏（官网深蓝色#003366，高度45px，悬浮下拉） */
+.main-nav {
+    background-color: #003366;
+    height: 45px;
+    line-height: 45px;
+}
+.nav-list {
+    display: flex;
+}
+.nav-item {
+    position: relative;
+    padding: 0 25px;
+}
+.nav-item a {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    display: block;
+}
+.nav-item.active {
+    background-color: #c00;
+}
+.nav-item:hover {
+    background-color: #0066cc;
+}
+/* 下拉子导航（官网白色底，阴影） */
+.sub-nav {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 200px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 999;
+}
+.sub-nav a {
+    color: #333;
+    font-size: 14px;
+    padding: 0 20px;
+    height: 38px;
+    line-height: 38px;
+}
+.sub-nav a:hover {
+    background-color: #f5f5f5;
+    color: #0066cc;
+}
+.has-sub:hover .sub-nav {
+    display: block;
+}
+
+/* 4. 核心轮播区（TOPCARES，高度400px，官网主视觉） */
+.banner {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+.banner-slide {
+    position: relative;
+    height: 100%;
+}
+.slide-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.banner-text h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+.banner-text p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+.slogan {
+    font-size: 24px;
+    font-weight: 700;
+    border-left: 4px solid #c00;
+    padding-left: 15px;
+}
+/* 轮播小圆点 */
+.banner-dot {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+}
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #fff;
+    opacity: 0.6;
+    cursor: pointer;
+}
+.dot.active {
+    opacity: 1;
+    background-color: #c00;
+}
+
+/* 5. 核心资讯区（三栏布局，官网核心，高度600px左右） */
+.news-section {
+    padding: 30px 0;
+    background-color: #fff;
+}
+.news-wrap {
+    display: flex;
+    gap: 25px;
+}
+/* 左侧：校园新闻（占比50%） */
+.news-left {
+    flex: 5;
+}
+.news-item {
+    margin-bottom: 20px;
+}
+.big-item {
+    display: flex;
+    gap: 20px;
+}
+.big-item img {
+    width: 280px;
+    height: 180px;
+    object-fit: cover;
+}
+.big-item .news-content h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+.big-item .news-content p {
+    color: #666;
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+.small-item {
+    border-bottom: 1px dashed #e5e5e5;
+    padding-bottom: 15px;
+}
+.small-item h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+.small-item p {
+    color: #666;
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+.news-time {
+    font-size: 12px;
+    color: #999;
+}
+/* 中间：通知公告（占比25%） */
+.news-middle {
+    flex: 2.5;
+}
+.notice-list li {
+    border-bottom: 1px dashed #e5e5e5;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.notice-list li:last-child {
+    border-bottom: none;
+}
+.notice-time {
+    font-size: 12px;
+    color: #c00;
+    font-weight: 700;
+    min-width: 80px;
+}
+.notice-list li a {
+    font-size: 14px;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-left: 10px;
+}
+/* 右侧：媒体聚焦+人物（占比25%） */
+.news-right {
+    flex: 2.5;
+}
+.media-list li {
+    border-bottom: 1px dashed #e5e5e5;
+    padding: 10px 0;
+}
+.media-list li:last-child {
+    border-bottom: none;
+}
+.media-source {
+    font-size: 12px;
+    color: #0066cc;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+.media-list li a {
+    font-size: 14px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 5px;
+}
+.media-time {
+    font-size: 12px;
+    color: #999;
+}
+.person-section {
+    margin-top: 30px;
+}
+.person-item {
+    display: block;
+    background-color: #f5f5f5;
+    padding: 15px;
+    text-align: center;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+}
+.person-item:hover {
+    background-color: #003366;
+    color: #fff;
+}
+
+/* 6. 特色板块区（三栏，数说东软+新媒体+专题专栏） */
+.feature-section {
+    padding: 30px 0;
+    background-color: #f8f8f8;
+}
+.feature-wrap {
+    display: flex;
+    gap: 25px;
+}
+.feature-item {
+    flex: 1;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+/* 数说东软 */
+.data-content p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+.data-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.data-item {
+    width: 45%;
+    text-align: center;
+}
+.data-num {
+    font-size: 24px;
+    color: #c00;
+    font-weight: 700;
+    display: block;
+}
+.data-item p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 0;
+}
+/* 新媒体 */
+.new-media {
+    text-align: center;
+}
+.media-icon {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+.media-icon a {
+    display: block;
+}
+.media-icon a img {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+}
+.media-icon a p {
+    font-size: 14px;
+    color: #333;
+}
+/* 专题专栏 */
+.column-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #e5e5e5;
+}
+.column-list li:last-child {
+    border-bottom: none;
+}
+.column-list li a {
+    font-size: 14px;
+    padding-left: 10px;
+    border-left: 3px solid #c00;
+}
+.column-list li a:hover {
+    padding-left: 15px;
+}
+
+/* 7. 页脚（官网深蓝色#003366，白色文字，高度120px） */
+.footer {
+    background-color: #003366;
+    color: #fff;
+    padding: 30px 0;
+    margin-top: 20px;
+}
+.footer-wrap {
+    text-align: center;
+}
+.footer-info p {
+    font-size: 14px;
+    line-height: 2;
+}
+.footer-info .copyright {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #ccc;
+}
+.footer-info .copyright span {
+    color: #ffd700;
+    margin: 0 5px;
+}
+
+/* 响应式适配（适配电脑端主流分辨率，官网原样式无移动端，保留PC端高还原） */
+@media (max-width: 1200px) {
+    .container {
+        width: 95%;
+        padding: 0 15px;
+    }
+    .nav-item {
+        padding: 0 15px;
+    }
+    .big-item {
+        flex-direction: column;
+    }
+    .big-item img {
+        width: 100%;
+        height: auto;
+    }
+}
